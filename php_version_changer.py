@@ -17,7 +17,13 @@ import tkinter as tk
 from tkinter import messagebox, ttk
 
 
-APP_FOLDER = Path(__file__).resolve().parent
+# A PyInstaller one-file executable runs its code from a temporary folder.
+# Use the executable's real location instead, so the version folders remain discoverable.
+if getattr(sys, "frozen", False):
+    executable_folder = Path(sys.executable).resolve().parent
+    APP_FOLDER = executable_folder.parent if executable_folder.name.lower() == "dist" else executable_folder
+else:
+    APP_FOLDER = Path(__file__).resolve().parent
 VERSION_ROOT = APP_FOLDER.parent
 XAMPP_ROOT = VERSION_ROOT.parent
 ACTIVE_PHP = XAMPP_ROOT / "php"
