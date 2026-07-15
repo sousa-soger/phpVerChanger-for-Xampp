@@ -1,0 +1,6 @@
+# PyInstaller temporary build files
+build/
+
+# Python cache files
+__pycache__/
+*.py[cod]
